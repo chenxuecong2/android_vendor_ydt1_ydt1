@@ -202,10 +202,8 @@ on property:sys.boot_from_charger_mode=1
 
 # Load properties from /system/ + /factory after fs mount.
 on load_system_props_action
-    load_system_props
 
 on load_persist_props_action
-    load_persist_props
     start logd
     start logd-reinit
 
@@ -558,7 +556,6 @@ on property:vold.decrypt=trigger_reset_main
     class_reset main
 
 on property:vold.decrypt=trigger_load_persist_props
-    load_persist_props
     start logd
     start logd-reinit
 
@@ -648,7 +645,7 @@ service emdlogger1 /system/bin/emdlogger1
     group system shell radio sdcard_rw inet sdcard_r media_rw
 
 service meta_tst /vendor/bin/meta_tst
-    user radio system wifi gps
+    user radio
     group radio system wifi audio bluetooth media gps
 
 service connsyslogger /system/bin/connsyslogger

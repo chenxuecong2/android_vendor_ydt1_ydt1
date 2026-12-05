@@ -27,6 +27,6 @@ if rows:
     lines += ['', 'PRODUCT_COPY_FILES += \\']
     for i,(source,path,dest) in enumerate(rows):
         suffix=' \\' if i < len(rows)-1 else ''
-        lines.append(f'    vendor/xiaomi/archimedes/proprietary/{dest}:{COPY_OUT[source]}/{dest}{suffix}')
+        lines.append(f'    vendor/ydt1/ydt1/proprietary/{dest}:{COPY_OUT[source]}/{dest}{suffix}')
 (ROOT/'archimedes-vendor.mk').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print(f'generated makefile for {len(rows)} files')

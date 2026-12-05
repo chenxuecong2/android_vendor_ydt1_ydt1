@@ -114,7 +114,7 @@ on charger
 on fs
     write /proc/bootprof "INIT:Mount_START"
     write /sys/kernel/debug/tracing/trace_marker "B|1|Mount"
-    mount_all /vendor/etc/fstab.mt6761
+    mount_all /vendor/etc/fstab.mt6761 --early
     exec /system/bin/tune2fs -O has_journal -u 10010 -r 4096 /dev/block/platform/bootdevice/by-name/userdata
     write /sys/kernel/debug/tracing/trace_marker "E"
     write /proc/bootprof "INIT:Mount_END"
@@ -122,6 +122,11 @@ on fs
 on fs
 
    mount iso9660 loop@/vendor/etc/iAmCdRom.iso /mnt/cd-rom ro
+
+on late-fs
+    # /data is marked latemount: Android 11 only mounts it in the late pass, and
+    # that pass is what queues the nonencrypted event -> class_start main -> zygote.
+    mount_all /vendor/etc/fstab.mt6761 --late
 
 on post-fs
     write /proc/bootprof "INIT:post-fs"
@@ -342,7 +347,6 @@ on post-fs-data
 
     #VideoCodec
     #insmod /vendor/lib/modules/vcodec_kernel_driver.ko
-    mknod /dev/Vcodec c 160 0
     chmod 0660 /dev/Vcodec
     chown media system /dev/Vcodec
 
@@ -477,14 +481,12 @@ on post-fs-data
     chown root system /dev/sec
 
     # FM Radio device node
-    mknod /dev/fm     c 193 0;
     chmod 0660 /dev/fm
     chown media media /dev/fm
 
     # device apc settings
 
     # device info /proc interface
-    mknod /dev/devmap c 196 0;
     chmod 0440 /dev/devmap
     chown root system /dev/devmap
 
@@ -1136,7 +1138,7 @@ service loghidlsysservice /system/bin/loghidlsysservice
 # add meta_tst for ATM
 service meta_tst /vendor/bin/meta_tst
     class main
-    user radio gps system wifi
+    user radio
     group radio gps system wifi audio bluetooth media
     disabled
     oneshot

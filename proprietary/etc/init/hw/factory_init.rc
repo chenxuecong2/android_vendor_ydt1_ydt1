@@ -170,10 +170,8 @@ sysclktz 0
 
 # Load properties from /system/ + /factory after fs mount.
     on load_system_props_action
-    load_system_props
 
     on load_persist_props_action
-    load_persist_props
     start logd
     start logd-reinit
 
@@ -625,7 +623,6 @@ on property:vold.decrypt=trigger_reset_main
     class_reset main
 
 on property:vold.decrypt=trigger_load_persist_props
-    load_persist_props
     start logd
     start logd-reinit
 
@@ -770,7 +767,7 @@ service dualmdlogger /system/bin/dualmdlogger
     oneshot
 
 service factory_no_image /vendor/bin/factory
-    user radio system wifi media audio gps
+    user radio
     group radio system wifi media audio gps bluetooth
 
 service emdlogger1 /system/bin/emdlogger1

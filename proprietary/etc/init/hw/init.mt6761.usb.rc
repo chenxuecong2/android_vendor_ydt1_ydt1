@@ -46,6 +46,12 @@ on boot
     setprop vendor.usb.acm_port0 ""
     setprop vendor.usb.acm_port1 ""
     setprop vendor.usb.acm_enable 0
+    # Nothing in this Android 11 build sets sys.usb.config: that is the USB HAL's
+    # job, and the musb driver reports usb_state<DISCONNECTED> so it never fires.
+    # The working TWRP tree for this device just forces it here
+    # (twrp_device_ydt1_ydt1/recovery/root/init.recovery.usb.rc), and every
+    # property the adb trigger blocks below need is already set above.
+    setprop sys.usb.config adb
     write /sys/class/android_usb/android0/f_mtp/cpu_mask 0xF0
     chmod 0664 /sys/class/android_usb/android0/iSerial
     chown root system /sys/class/android_usb/android0/iSerial
@@ -141,6 +147,7 @@ property:vendor.usb.acm_enable=0 && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idProduct ${vendor.usb.pid}
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${vendor.usb.controller}
+    start adbd
     setprop sys.usb.state ${sys.usb.config}
 
 ### main function : mtp ###
@@ -209,6 +216,7 @@ property:vendor.usb.acm_enable=0 && property:sys.usb.configfs=1
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${vendor.usb.controller}
+    start adbd
     setprop sys.usb.state ${sys.usb.config}
 
 ### main function : ptp ###

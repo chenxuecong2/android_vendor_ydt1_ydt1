@@ -14,4 +14,9 @@ service vendor.audio-hal-4-0 /vendor/bin/hw/android.hardware.audio@4.0-service-m
     # and its .rc file has an "onrestart restart audio-hal" rule, thus
     # an additional auto-restart from the init process isn't needed.
     oneshot
+    stdio_to_kmsg
+    # /vendor/lib must win over /system/lib for this process only: the MTK blobs
+    # need VNDK28 libmedia_helper (TypeConverter<FormatTraits>::mTable, a data
+    # symbol), which the Android 11 /system/lib copy does not export.
+    setenv LD_LIBRARY_PATH /vendor/lib:/system/lib
     interface android.hardware.audio@4.0::IDevicesFactory default

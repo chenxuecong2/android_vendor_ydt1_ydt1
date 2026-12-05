@@ -59,4 +59,3 @@ service spm_script /vendor/bin/spm_loader
     oneshot
 
 on charger
-    load_system_props
